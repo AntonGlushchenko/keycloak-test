@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  test-auth-service:
+    build: .
+    container_name: test-auth-service
+    ports:
+      - "8085:8080"
+    environment:
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER-URI: http://host.docker.internal:8180/realms/sp-test
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK-SET-URI: http://host.docker.internal:8180/realms/sp-test/protocol/openid-connect/certs
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
